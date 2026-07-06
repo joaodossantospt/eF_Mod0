@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 0 | Introdução ao e-Learning e ao Ambiente Online</title>
+  <style>
+    :root {
+      --bg: #f7f5f2;
+      --bg-soft: #fff7f2;
+      --card: #ffffff;
+      --text: #18202b;
+      --muted: #65717c;
+      --accent: #ff7f50;
+      --accent-dark: #e7653a;
+      --accent-soft: #fff0e8;
+      --line: #d7dde1;
+      --bluegray: #6f8793;
+      --shadow: 0 18px 45px rgba(24, 32, 43, 0.10);
+      --shadow-sm: 0 7px 18px rgba(24, 32, 43, 0.08);
+      --radius-lg: 26px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255, 127, 80, 0.13), transparent 36%),
+        linear-gradient(180deg, #fffaf6 0%, var(--bg) 44%, #f3f4f4 100%);
+    }
+
+    body {
+      padding: 28px;
+    }
+
+    .module-shell {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 8px 0 28px;
+    }
+
+    .module-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--accent), #ff966f);
+      color: #fff;
+      padding: 16px 22px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(255, 127, 80, 0.26);
+      font-weight: 800;
+      font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+      white-space: nowrap;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3.3vw, 2.35rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 34px;
+      align-items: stretch;
+    }
+
+    .sidebar {
+      background: rgba(255,255,255,0.68);
+      border: 1px solid rgba(215,221,225,0.65);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(4px);
+      height: fit-content;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .nav-card,
+    .nav-group {
+      width: 100%;
+      border: 1px solid rgba(215,221,225,0.82);
+      background: var(--card);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 4px 14px rgba(24, 32, 43, 0.06);
+    }
+
+    .nav-card {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left;
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease, background .16s ease;
+    }
+
+    .nav-card:hover,
+    .nav-card:focus-visible {
+      transform: translateY(-1px);
+      border-color: rgba(255,127,80,0.45);
+      box-shadow: 0 10px 22px rgba(24, 32, 43, 0.10);
+      outline: none;
+    }
+
+    .nav-card.active {
+      background: var(--accent-soft);
+      border-color: rgba(255,127,80,0.55);
+      color: var(--accent-dark);
+    }
+
+    .nav-card.subitem {
+      min-height: 46px;
+      margin-left: 42px;
+      width: calc(100% - 42px);
+      padding: 11px 14px;
+      font-size: .94rem;
+      font-weight: 700;
+      background: #f8fafb;
+      box-shadow: none;
+      position: relative;
+    }
+
+    .nav-card.subitem::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #9aaab2;
+      position: absolute;
+      left: -22px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .nav-card.subitem.active::before { background: var(--accent); }
+
+    .group-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      min-height: 58px;
+      cursor: pointer;
+      font-weight: 800;
+      user-select: none;
+    }
+
+    .group-head button {
+      all: unset;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .chevron {
+      margin-left: auto;
+      width: 11px;
+      height: 11px;
+      border-right: 2px solid var(--bluegray);
+      border-bottom: 2px solid var(--bluegray);
+      transform: rotate(45deg);
+      transition: transform .2s ease;
+    }
+
+    .nav-group.open .chevron { transform: rotate(225deg); }
+
+    .subitems {
+      display: grid;
+      gap: 10px;
+      padding: 0 16px 14px 16px;
+      position: relative;
+    }
+
+    .subitems::before {
+      content: "";
+      position: absolute;
+      left: 36px;
+      top: 2px;
+      bottom: 20px;
+      border-left: 2px dashed #cfd8dd;
+    }
+
+    .icon {
+      width: 25px;
+      height: 25px;
+      flex: 0 0 25px;
+      color: var(--bluegray);
+    }
+
+    .icon.accent { color: var(--accent); }
+
+    .content-panel {
+      min-height: 600px;
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(215,221,225,0.72);
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+      padding: clamp(28px, 5vw, 68px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .content-panel::before {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,127,80,0.08), transparent 62%);
+      top: 28px;
+      right: 42px;
+      pointer-events: none;
+    }
+
+    .content-inner {
+      width: min(690px, 100%);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      animation: fadeIn .24s ease both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-icon {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 24px;
+      color: var(--accent);
+    }
+
+    .hero-icon svg { width: 64px; height: 64px; }
+
+    #contentTitle {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 2.65rem);
+      letter-spacing: -0.045em;
+      line-height: 1.08;
+      font-weight: 850;
+    }
+
+    .accent-line {
+      width: 68px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      margin: 22px auto 28px;
+    }
+
+    #contentText {
+      margin: 0 auto;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.8vw, 1.18rem);
+      line-height: 1.62;
+    }
+
+    #contentText p { margin: 0 0 14px; }
+    #contentText p:last-child { margin-bottom: 0; }
+
+    .resource-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-width: 210px;
+      margin-top: 34px;
+      padding: 17px 25px;
+      border-radius: 12px;
+      color: white;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--accent), #ff8e66);
+      font-weight: 850;
+      font-size: 1.05rem;
+      box-shadow: 0 12px 22px rgba(255, 127, 80, 0.28);
+      transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+    }
+
+    .resource-link:hover,
+    .resource-link:focus-visible {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 30px rgba(255, 127, 80, 0.34);
+      filter: saturate(1.05);
+      outline: none;
+    }
+
+    .resource-link.hidden {
+      display: none;
+    }
+
+    .hint {
+      margin-top: 26px;
+      color: #81909a;
+      font-size: .92rem;
+    }
+
+    .mobile-note {
+      display: none;
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    @media (max-width: 880px) {
+      body { padding: 18px; }
+      .topbar { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .layout { grid-template-columns: 1fr; gap: 20px; }
+      .sidebar { padding: 14px; }
+      .content-panel { min-height: 470px; }
+      .mobile-note { display: block; }
+    }
+
+    @media (max-width: 540px) {
+      body { padding: 14px; }
+      .module-badge { padding: 13px 16px; }
+      .nav-card.subitem { margin-left: 34px; width: calc(100% - 34px); }
+      .subitems::before { left: 31px; }
+      .content-panel { padding: 28px 18px; border-radius: 18px; }
+      .hero-icon { width: 92px; height: 92px; }
+      .hero-icon svg { width: 52px; height: 52px; }
+      .resource-link { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="module-shell" aria-label="Recurso interativo do Módulo 0">
+    <header class="topbar">
+      <div class="module-badge" aria-label="Módulo 0">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <path d="M4 5.6c0-.9.7-1.6 1.6-1.6H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H5.6c-.9 0-1.6-.7-1.6-1.6V5.6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M20 5.6c0-.9-.7-1.6-1.6-1.6H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h4.4c.9 0 1.6-.7 1.6-1.6V5.6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Módulo 0</span>
+      </div>
+      <h1>Introdução ao e-Learning e ao Ambiente Online</h1>
+    </header>
+
+    <p class="mobile-note">Selecione um tema para consultar a descrição e aceder ao respetivo recurso.</p>
+
+    <section class="layout">
+      <nav class="sidebar" aria-label="Navegação do módulo">
+        <div class="nav-list">
+          <button class="nav-card" type="button" data-item="ead">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H4V5Z" stroke="currentColor" stroke-width="2"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 10h6M9 13h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>1. Ensino a Distância</span>
+          </button>
+
+          <button class="nav-card" type="button" data-item="elearning">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M3 9.2 12 5l9 4.2-9 4.2-9-4.2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 11.2v4.2c1.4 1.5 3.1 2.2 5 2.2s3.6-.7 5-2.2v-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>2. e-Learning</span>
+          </button>
+
+          <button class="nav-card" type="button" data-item="competencias">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="2"/><path d="M4 21a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.5 10.4a3 3 0 1 0 0-5.8M21.5 20a6.4 6.4 0 0 0-3.1-5.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>3. Competências do e-Formador</span>
+          </button>
+
+          <div class="nav-group open">
+            <div class="group-head">
+              <button type="button" class="group-toggle" aria-expanded="true">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="2"/><path d="M16 11a4 4 0 1 0 0-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M2.5 21a5.5 5.5 0 0 1 11 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14.5 16.3a5.5 5.5 0 0 1 7 4.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span>4. TEAMS</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="subitems">
+              <button class="nav-card subitem" type="button" data-item="teams1">4.1 Parte 1</button>
+              <button class="nav-card subitem" type="button" data-item="teams2">4.2 Parte 2</button>
+            </div>
+          </div>
+
+          <div class="nav-group open">
+            <div class="group-head">
+              <button type="button" class="group-toggle" aria-expanded="true">
+                <svg class="icon accent" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M5 10.2 12 7l7 3.2-7 3.2-7-3.2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 12v4.2c1.2 1.2 2.9 1.8 5 1.8s3.8-.6 5-1.8V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4.5 10.5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span>5. Moodle</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="subitems">
+              <button class="nav-card subitem" type="button" data-item="moodle1">5.1 Parte 1</button>
+              <button class="nav-card subitem" type="button" data-item="moodle2">5.2 Parte 2</button>
+              <button class="nav-card subitem" type="button" data-item="manual">5.3 Manual Moodle</button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <article class="content-panel" aria-live="polite">
+        <div class="content-inner" id="contentInner">
+          <div class="hero-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 5.6c0-.9.7-1.6 1.6-1.6H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H5.6c-.9 0-1.6-.7-1.6-1.6V5.6Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20 5.6c0-.9-.7-1.6-1.6-1.6H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h4.4c.9 0 1.6-.7 1.6-1.6V5.6Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15 8h2.8M15 11h2.8M15 14h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </div>
+          <h2 id="contentTitle">Bem-vindo ao Módulo 0</h2>
+          <div class="accent-line" aria-hidden="true"></div>
+          <div id="contentText">
+            <p>Selecione um dos temas no menu lateral para consultar uma breve descrição e aceder ao respetivo recurso.</p>
+          </div>
+          <a id="resourceLink" class="resource-link hidden" href="#" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M14 4h6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 14 20 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Abrir recurso</span>
+          </a>
+          <div class="hint">Os recursos abrem numa nova janela ou separador.</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const items = {
+      ead: {
+        title: '1. Ensino a Distância',
+        text: [
+          'Este tema introduz os fundamentos do Ensino a Distância (EaD), enquadrando a sua evolução histórica, os seus princípios estruturantes e as características que o distinguem do ensino presencial tradicional.',
+          'Aborda-se também a relação entre o EaD e o e-Learning e as caraterísticas que definem o e-Learning como modalidade preponderante nos processos de ensino-aprendizagem mediado por tecnologias digitais.'
+        ],
+        url: 'https://drive.google.com/file/d/1VyKYWP2E6FYGnHhsxPQI1BUKFP-9Ph4K/view?usp=sharing'
+      },
+      elearning: {
+        title: '2. e-Learning',
+        text: [
+          'Esta apresentação explora vários conceitos e-Learning, analisando diferentes pontos de vista complementares. Graças a estas definições conseguimos identificar os seus elementos essenciais: aprendizagem disponibilizada através da internet, recurso a dispositivos eletrónicos, utilização de plataformas digitais e comunicação síncrona e assíncrona.',
+          'Desta forma fica clara a distinção do e-Learning enquanto modalidade estruturada de Ensino a Distância.'
+        ],
+        url: 'https://drive.google.com/file/d/1wppnEmvtSH9sxFfiqWvFeiEdFGjQ-4vC/view?usp=sharing'
+      },
+      competencias: {
+        title: '3. Competências do e-Formador',
+        text: [
+          'Neste ponto poderá aprender sobre as competências essenciais do e-Formador; segundo o nosso referencial estas estão organizadas em quatro áreas fundamentais: design e planeamento, dinamização e facilitação, criação de conteúdos e avaliação.',
+          'São abordadas as competências pedagógicas, digitais e pessoais necessárias para estruturar cursos a distância, motivar e acompanhar os formandos, desenvolver e-Conteúdos e implementar estratégias de avaliação alinhadas com os objetivos de aprendizagem.'
+        ],
+        url: 'https://drive.google.com/file/d/17wXimsBJoMonNVjYZuDewbKlsz0XiRy7/view?usp=sharing'
+      },
+      teams1: {
+        title: '4.1 TEAMS – Parte 1',
+        text: [
+          'Neste ponto é feita a apresentação dos fundamentos do Microsoft TEAMS, destacando as suas principais características e potencialidades para a formação a distância.',
+          'São exploradas as funcionalidades de comunicação síncrona e assíncrona, trabalho colaborativo, gestão de equipas, canais e tarefas, bem como a organização do ambiente de trabalho na janela da aplicação.'
+        ],
+        url: 'https://drive.google.com/file/d/1lVKkcfkD7-Nhol0Wa1U0ZlTSXT5npvvE/view?usp=sharing'
+      },
+      teams2: {
+        title: '4.2 TEAMS – Parte 2',
+        text: [
+          'Neste tema são focados aspetos ligados à utilização prática do Microsoft TEAMS na formação a distância, explorando a gestão de canais, conversas e agendamento de reuniões, bem como o registo formal de presenças.',
+          'São ainda abordadas as funcionalidades da janela de videochamada, incluindo opções de reunião, partilha de ecrã, modos de apresentador e gestão de participantes, essenciais para dinamizar sessões síncronas de forma eficaz.'
+        ],
+        url: 'https://drive.google.com/file/d/1qc2rJzQMsDRnrHJnwIQ79Usm6DiltEMC/view?usp=sharing'
+      },
+      moodle1: {
+        title: '5.1 Moodle – Parte 1',
+        text: [
+          'Neste ponto introduzimos os fundamentos do Moodle, abordando as suas características enquanto LMS, a estrutura modular dos cursos e as diferentes formas de organização em secções.',
+          'Explora ainda o modo de edição, os perfis de utilizador e os procedimentos para adicionar e configurar secções, recursos e atividades, essenciais para a gestão eficaz de um curso online.'
+        ],
+        url: 'https://docs.google.com/presentation/d/16UfmNts0hN4hFO_mk6Un1vfeOrcHexp_/edit?usp=sharing&ouid=114942583966215851435&rtpof=true&sd=true'
+      },
+      moodle2: {
+        title: '5.2 Moodle – Parte 2',
+        text: [
+          'Esta apresentação aprofunda a utilização do Moodle, distinguindo recursos e atividades e explicando como os adicionar e configurar corretamente.',
+          'São abordados os principais grupos de opções, como condições de acesso, disponibilidade, conclusão e avaliação, essenciais para estruturar conteúdos informativos e atividades interativas de forma eficaz num curso online.'
+        ],
+        url: 'https://drive.google.com/file/d/1LE2ngi2IYM7hraeeV2ECXvFpnmLng4Yi/view?usp=sharing'
+      },
+      manual: {
+        title: '5.3 Manual de Moodle',
+        text: [
+          'Este manual apresenta uma visão prática sobre a criação e gestão de cursos online na plataforma Moodle. Ao longo do documento são abordados aspetos como a organização de cursos, a adição de recursos e atividades, a gestão de utilizadores, testes, fóruns, trabalhos e configurações da plataforma.',
+          'Apesar de se basear numa versão anterior do Moodle, continua a ser um recurso útil para compreender a lógica de funcionamento da plataforma e apoiar a exploração das suas principais ferramentas pedagógicas.'
+        ],
+        url: 'https://drive.google.com/file/d/1DMTy61dVC65OTalzfkjrcVXCEaRz3SG8/view?usp=sharing'
+      }
+    };
+
+    const contentInner = document.getElementById('contentInner');
+    const contentTitle = document.getElementById('contentTitle');
+    const contentText = document.getElementById('contentText');
+    const resourceLink = document.getElementById('resourceLink');
+    const navButtons = document.querySelectorAll('.nav-card[data-item]');
+
+    function selectItem(key) {
+      const item = items[key];
+      if (!item) return;
+
+      navButtons.forEach(btn => {
+        const active = btn.dataset.item === key;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-current', active ? 'true' : 'false');
+      });
+
+      contentInner.style.animation = 'none';
+      void contentInner.offsetWidth;
+      contentInner.style.animation = '';
+
+      contentTitle.textContent = item.title;
+      contentText.innerHTML = item.text.map(paragraph => `<p>${paragraph}</p>`).join('');
+      resourceLink.href = item.url;
+      resourceLink.classList.remove('hidden');
+    }
+
+    navButtons.forEach(button => {
+      button.addEventListener('click', () => selectItem(button.dataset.item));
+    });
+
+    document.querySelectorAll('.group-toggle').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const group = toggle.closest('.nav-group');
+        const subitems = group.querySelector('.subitems');
+        const isOpen = group.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        subitems.style.display = isOpen ? 'grid' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
